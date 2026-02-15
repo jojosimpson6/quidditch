@@ -1,0 +1,2171 @@
+id: moduleContainer
+parentSlotId: '2'
+definitionId: customReactApp
+styles:
+  xl:
+    gridItem:
+      x: 0
+      y: 0
+      w: 24
+      h: 40
+properties:
+  name: moduleContainer
+  heightMode: auto
+  margin: false
+  fileSystem:
+    app/app.tsx: |
+      import { BrowserRouter, Routes, Route } from 'react-router-dom';
+      import { Header } from '@/components/Header';
+      import { DashboardPage } from '@/pages/DashboardPage';
+      import { LeaguesListPage } from '@/pages/LeaguesListPage';
+      import { LeagueDetailPage } from '@/pages/LeagueDetailPage';
+      import { TeamsPage } from '@/pages/TeamsPage';
+      import { TeamDetailPage } from '@/pages/TeamDetailPage';
+      import { PlayersPage } from '@/pages/PlayersPage';
+      import { PlayerDetailPage } from '@/pages/PlayerDetailPage';
+      import { MatchesPage } from '@/pages/MatchesPage';
+
+      function App() {
+        return (
+          <BrowserRouter>
+            <div className="min-h-screen bg-gray-50">
+              <Header />
+              <Routes>
+                <Route path="/" element={<DashboardPage />} />
+                <Route path="/leagues" element={<LeaguesListPage />} />
+                <Route path="/leagues/:leagueId" element={<LeagueDetailPage />} />
+                <Route path="/teams" element={<TeamsPage />} />
+                <Route path="/teams/:teamName" element={<TeamDetailPage />} />
+                <Route path="/players" element={<PlayersPage />} />
+                <Route path="/players/:playerId" element={<PlayerDetailPage />} />
+                <Route path="/matches" element={<MatchesPage />} />
+              </Routes>
+            </div>
+          </BrowserRouter>
+        );
+      }
+
+      export default App;
+    components/ui/button.tsx: |+
+      import * as React from "react"
+      import { Slot } from "@radix-ui/react-slot"
+      import { cva, type VariantProps } from "class-variance-authority"
+
+      import { cn } from "@/lib/utils"
+
+      const buttonVariants = cva(
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+        {
+          variants: {
+            variant: {
+              default:
+                "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+              destructive:
+                "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+              outline:
+                "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+              secondary:
+                "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+              ghost: "hover:bg-accent hover:text-accent-foreground",
+              link: "text-primary underline-offset-4 hover:underline",
+            },
+            size: {
+              default: "h-9 px-4 py-2",
+              sm: "h-8 rounded-md px-3 text-xs",
+              lg: "h-10 rounded-md px-8",
+              icon: "h-9 w-9",
+            },
+          },
+          defaultVariants: {
+            variant: "default",
+            size: "default",
+          },
+        }
+      )
+
+      export interface ButtonProps
+        extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+          VariantProps<typeof buttonVariants> {
+        asChild?: boolean
+      }
+
+      const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+        ({ className, variant, size, asChild = false, ...props }, ref) => {
+          const Comp = asChild ? Slot : "button"
+          return (
+            <Comp
+              className={cn(buttonVariants({ variant, size, className }))}
+              ref={ref}
+              {...props}
+            />
+          )
+        }
+      )
+      Button.displayName = "Button"
+
+      export { Button, buttonVariants }
+
+    components/ui/card.tsx: >+
+      import * as React from "react"
+
+
+      import { cn } from "@/lib/utils"
+
+
+      const Card = React.forwardRef<
+        HTMLDivElement,
+        React.HTMLAttributes<HTMLDivElement>
+      >(({ className, ...props }, ref) => (
+        <div
+          ref={ref}
+          className={cn(
+            "rounded-lg border bg-card text-card-foreground shadow-sm",
+            className,
+          )}
+          {...props}
+        />
+      ))
+
+      Card.displayName = "Card"
+
+
+      const CardHeader = React.forwardRef<
+        HTMLDivElement,
+        React.HTMLAttributes<HTMLDivElement>
+      >(({ className, ...props }, ref) => (
+        <div
+          ref={ref}
+          className={cn("flex flex-col space-y-1.5 p-6", className)}
+          {...props}
+        />
+      ))
+
+      CardHeader.displayName = "CardHeader"
+
+
+      const CardTitle = React.forwardRef<
+        HTMLParagraphElement,
+        React.HTMLAttributes<HTMLHeadingElement>
+      >(({ className, ...props }, ref) => (
+        <h3
+          ref={ref}
+          className={cn(
+            "text-2xl font-semibold leading-none tracking-tight",
+            className,
+          )}
+          {...props}
+        />
+      ))
+
+      CardTitle.displayName = "CardTitle"
+
+
+      const CardDescription = React.forwardRef<
+        HTMLParagraphElement,
+        React.HTMLAttributes<HTMLParagraphElement>
+      >(({ className, ...props }, ref) => (
+        <p
+          ref={ref}
+          className={cn("text-sm text-muted-foreground", className)}
+          {...props}
+        />
+      ))
+
+      CardDescription.displayName = "CardDescription"
+
+
+      const CardContent = React.forwardRef<
+        HTMLDivElement,
+        React.HTMLAttributes<HTMLDivElement>
+      >(({ className, ...props }, ref) => (
+        <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+      ))
+
+      CardContent.displayName = "CardContent"
+
+
+      const CardFooter = React.forwardRef<
+        HTMLDivElement,
+        React.HTMLAttributes<HTMLDivElement>
+      >(({ className, ...props }, ref) => (
+        <div
+          ref={ref}
+          className={cn("flex items-center p-6 pt-0", className)}
+          {...props}
+        />
+      ))
+
+      CardFooter.displayName = "CardFooter"
+
+
+      export { Card, CardHeader, CardFooter, CardTitle, CardDescription,
+      CardContent }
+
+    lib/utils.ts: |
+      import { clsx, type ClassValue } from 'clsx';
+      import { twMerge } from 'tailwind-merge';
+
+      export function cn(...inputs: ClassValue[]) {
+        return twMerge(clsx(inputs));
+      }
+    package.json: "{\n\t\"name\": \"uib-module\",\n\t\"packageManager\": \"bun\",\n\t\"private\": true,\n\t\"version\": \"0.0.0\",\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"lint\": \"eslint .\"\n\t},\n\t\"dependencies\": {\n\t\t\"@radix-ui/react-avatar\": \"^1.1.11\",\n\t\t\"@radix-ui/react-icons\": \"1.3.2\",\n\t\t\"@radix-ui/react-select\": \"^2.2.6\",\n\t\t\"@radix-ui/react-slot\": \"^1.2.4\",\n\t\t\"@uibakery/data\": \"0.0.13\",\n\t\t\"canvas-confetti\": \"1.9.3\",\n\t\t\"class-variance-authority\": \"0.7.0\",\n\t\t\"clsx\": \"2.1.1\",\n\t\t\"lucide-react\": \"0.446.0\",\n\t\t\"react\": \"19.2.1\",\n\t\t\"react-day-picker\": \"^9.7.0\",\n\t\t\"react-dom\": \"19.2.1\",\n\t\t\"react-icons\": \"~5.5.0\",\n\t\t\"react-router-dom\": \"^7.1.3\",\n\t\t\"tailwind-merge\": \"2.5.2\"\n\t},\n\t\"devDependencies\": {\n\t\t\"@eslint/js\": \"9.11.1\",\n\t\t\"@types/node\": \"22.7.3\",\n\t\t\"@types/react\": \"19.2.1\",\n\t\t\"@types/react-dom\": \"19.2.1\",\n\t\t\"autoprefixer\": \"10.4.20\",\n\t\t\"eslint\": \"9.11.1\",\n\t\t\"eslint-plugin-react-hooks\": \"5.1.0-rc.0\",\n\t\t\"eslint-plugin-react-refresh\": \"0.4.12\",\n\t\t\"globals\": \"15.9.0\",\n\t\t\"postcss\": \"8.4.47\",\n\t\t\"tailwindcss\": \"3.4.13\",\n\t\t\"typescript\": \"5.5.3\",\n\t\t\"typescript-eslint\": \"8.7.0\"\n\t}\n}\n"
+    AGENTS.md: ''
+    initial.md: >
+      # Requirements
+
+      ## Summary
+
+      A comprehensive Quidditch statistics website modeled after
+      sports-reference.com that displays leagues, teams, players, and match
+      statistics from a connected Supabase database. The platform will serve
+      fans, analysts, and league administrators who need to access historical
+      data, current standings, player profiles, and detailed match results. The
+      website will provide an intuitive, data-rich experience similar to
+      professional sports statistics sites, enabling users to explore Quidditch
+      statistics across multiple leagues, seasons, and teams.
+
+
+      ## Use cases
+
+      - Browse leagues and standings
+        1) View homepage with featured leagues and recent matches
+        2) Navigate to a specific league page
+        3) View current season standings with team records and statistics
+        4) Filter standings by season
+        5) Click on a team to view detailed team page
+
+      - Explore player statistics and profiles
+        1) Search for a player by name
+        2) View player profile with biographical information (position, nationality, physical stats)
+        3) See career statistics (games played, goals, snitch catches, keeper stats)
+        4) View season-by-season statistical breakdown
+        5) Navigate to player's current or past teams
+
+      - View match results and details
+        1) Browse recent match results
+        2) Filter matches by league, season, or team
+        3) Click on a specific match to view detailed box score
+        4) See individual player performances (goals by each chaser, keeper saves, snitch catch details)
+        5) View match context (home/away/neutral site, week, league)
+
+      - Analyze team performance
+        1) Navigate to team page from standings or search
+        2) View team roster with current players
+        3) See team statistics (goals for/against, points, games played)
+        4) Browse team's match history with results
+        5) Compare home vs away performance metrics
+
+      ## Plan
+
+      ### Browse leagues and standings
+
+      1. [x] Create main navigation shell with header containing links to
+      Leagues, Teams, Players, and Matches sections
+
+      2. [x] Build homepage featuring a list of all active leagues with their
+      current seasons and tier information
+
+      3. [x] Implement league detail page displaying current season standings
+      table with columns for team name, games played, points
+      (home/away/neutral), goals for/against, and goal differential
+
+      4. [x] Add season filter dropdown to standings table to view historical
+      seasons
+
+      5. [x] Make team names in standings table clickable links to team detail
+      pages
+
+
+      ### Explore player statistics and profiles
+
+      1. [] Create player search component with autocomplete functionality
+
+      2. [] Build player profile page layout with header section showing player
+      name, photo placeholder, position, nationality, physical stats (height,
+      weight, handedness), and date of birth
+
+      3. [] Display career statistics summary card with total games played,
+      goals scored (for chasers), snitch catches (for seekers), and saves/shots
+      faced (for keepers)
+
+      4. [] Create season-by-season statistics table grouped by league and
+      season
+
+      5. [] Add links from player profiles to their associated teams and leagues
+
+
+      ### View match results and details
+
+      1. [] Create matches listing page with table showing recent results
+      including teams, scores, date, and league
+
+      2. [] Implement filter controls for league, season, and team selection
+
+      3. [] Build match detail page showing final score, snitch catch
+      information (player and time), and venue type
+
+      4. [] Display detailed box score with individual player statistics
+      including goals per chaser, keeper saves/shots faced, and starting lineups
+      for all positions
+
+      5. [] Add navigation links from match details to team and player pages
+
+
+      ### Analyze team performance
+
+      1. [] Create team detail page with header showing team full name,
+      nickname, city/country, and league affiliation
+
+      2. [] Build team statistics dashboard displaying aggregate stats from
+      standings table (total points, games played, goals for/against split by
+      home/away/neutral)
+
+      3. [] Implement team roster section listing current players grouped by
+      position with links to player profiles
+
+      4. [] Create team match history table showing chronological results with
+      opponent, score, and match details
+
+      5. [] Add performance comparison visualization showing home vs away
+      statistics breakdown
+    actions/loadLeagues.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadLeagues() {
+        return action('loadLeagues', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "LeagueID",
+              "LeagueName",
+              "LeagueTier",
+              "ValidFromDt",
+              "ValidToDt"
+            FROM public.leagues
+            ORDER BY "LeagueTier" ASC, "LeagueName" ASC;
+          `,
+        });
+      }
+
+      export default loadLeagues;
+    actions/loadStandings.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadStandings() {
+        return action('loadStandings', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "FullName",
+              "SeasonID",
+              totalgamesplayed,
+              totalpoints,
+              "GoalsFor",
+              "GoalsAgainst",
+              ("GoalsFor" - "GoalsAgainst") as "GoalDifferential",
+              homepoints,
+              awaypoints,
+              neutralpoints,
+              homegamesplayed,
+              awaygamesplayed,
+              neutralgamesplayed
+            FROM public.standings
+            WHERE 
+              COALESCE({{params.seasonId}}, 0) = 0
+              OR "SeasonID" = {{params.seasonId}}::int
+            ORDER BY totalpoints DESC, ("GoalsFor" - "GoalsAgainst") DESC;
+          `,
+        });
+      }
+
+      export default loadStandings;
+    actions/loadSeasons.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadSeasons() {
+        return action('loadSeasons', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT DISTINCT "SeasonID"
+            FROM public.standings
+            ORDER BY "SeasonID" DESC;
+          `,
+        });
+      }
+
+      export default loadSeasons;
+    components/ui/table.tsx: |+
+      import * as React from "react"
+
+      import { cn } from "@/lib/utils"
+
+      const Table = React.forwardRef<
+        HTMLTableElement,
+        React.HTMLAttributes<HTMLTableElement>
+      >(({ className, ...props }, ref) => (
+        <div className="relative w-full overflow-auto">
+          <table
+            ref={ref}
+            className={cn("w-full caption-bottom text-sm", className)}
+            {...props}
+          />
+        </div>
+      ))
+      Table.displayName = "Table"
+
+      const TableHeader = React.forwardRef<
+        HTMLTableSectionElement,
+        React.HTMLAttributes<HTMLTableSectionElement>
+      >(({ className, ...props }, ref) => (
+        <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+      ))
+      TableHeader.displayName = "TableHeader"
+
+      const TableBody = React.forwardRef<
+        HTMLTableSectionElement,
+        React.HTMLAttributes<HTMLTableSectionElement>
+      >(({ className, ...props }, ref) => (
+        <tbody
+          ref={ref}
+          className={cn("[&_tr:last-child]:border-0", className)}
+          {...props}
+        />
+      ))
+      TableBody.displayName = "TableBody"
+
+      const TableFooter = React.forwardRef<
+        HTMLTableSectionElement,
+        React.HTMLAttributes<HTMLTableSectionElement>
+      >(({ className, ...props }, ref) => (
+        <tfoot
+          ref={ref}
+          className={cn(
+            "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+            className
+          )}
+          {...props}
+        />
+      ))
+      TableFooter.displayName = "TableFooter"
+
+      const TableRow = React.forwardRef<
+        HTMLTableRowElement,
+        React.HTMLAttributes<HTMLTableRowElement>
+      >(({ className, ...props }, ref) => (
+        <tr
+          ref={ref}
+          className={cn(
+            "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+            className
+          )}
+          {...props}
+        />
+      ))
+      TableRow.displayName = "TableRow"
+
+      const TableHead = React.forwardRef<
+        HTMLTableCellElement,
+        React.ThHTMLAttributes<HTMLTableCellElement>
+      >(({ className, ...props }, ref) => (
+        <th
+          ref={ref}
+          className={cn(
+            "h-10 px-2 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+            className
+          )}
+          {...props}
+        />
+      ))
+      TableHead.displayName = "TableHead"
+
+      const TableCell = React.forwardRef<
+        HTMLTableCellElement,
+        React.TdHTMLAttributes<HTMLTableCellElement>
+      >(({ className, ...props }, ref) => (
+        <td
+          ref={ref}
+          className={cn(
+            "p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+            className
+          )}
+          {...props}
+        />
+      ))
+      TableCell.displayName = "TableCell"
+
+      const TableCaption = React.forwardRef<
+        HTMLTableCaptionElement,
+        React.HTMLAttributes<HTMLTableCaptionElement>
+      >(({ className, ...props }, ref) => (
+        <caption
+          ref={ref}
+          className={cn("mt-4 text-sm text-muted-foreground", className)}
+          {...props}
+        />
+      ))
+      TableCaption.displayName = "TableCaption"
+
+      export {
+        Table,
+        TableHeader,
+        TableBody,
+        TableFooter,
+        TableHead,
+        TableRow,
+        TableCell,
+        TableCaption,
+      }
+
+    components/ui/select.tsx: >+
+      import * as React from "react"
+
+      import * as SelectPrimitive from "@radix-ui/react-select"
+
+      import { Check, ChevronDown, ChevronUp } from "lucide-react"
+
+
+      import { cn } from "@/lib/utils"
+
+
+      const Select = SelectPrimitive.Root
+
+
+      const SelectGroup = SelectPrimitive.Group
+
+
+      const SelectValue = SelectPrimitive.Value
+
+
+      const SelectTrigger = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.Trigger>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
+      >(({ className, children, ...props }, ref) => (
+        <SelectPrimitive.Trigger
+          ref={ref}
+          className={cn(
+            "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background data-[placeholder]:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+            className
+          )}
+          {...props}
+        >
+          {children}
+          <SelectPrimitive.Icon asChild>
+            <ChevronDown className="h-4 w-4 opacity-50" />
+          </SelectPrimitive.Icon>
+        </SelectPrimitive.Trigger>
+      ))
+
+      SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
+
+
+      const SelectScrollUpButton = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.ScrollUpButton>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollUpButton>
+      >(({ className, ...props }, ref) => (
+        <SelectPrimitive.ScrollUpButton
+          ref={ref}
+          className={cn(
+            "flex cursor-default items-center justify-center py-1",
+            className
+          )}
+          {...props}
+        >
+          <ChevronUp className="h-4 w-4" />
+        </SelectPrimitive.ScrollUpButton>
+      ))
+
+      SelectScrollUpButton.displayName =
+      SelectPrimitive.ScrollUpButton.displayName
+
+
+      const SelectScrollDownButton = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.ScrollDownButton>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.ScrollDownButton>
+      >(({ className, ...props }, ref) => (
+        <SelectPrimitive.ScrollDownButton
+          ref={ref}
+          className={cn(
+            "flex cursor-default items-center justify-center py-1",
+            className
+          )}
+          {...props}
+        >
+          <ChevronDown className="h-4 w-4" />
+        </SelectPrimitive.ScrollDownButton>
+      ))
+
+      SelectScrollDownButton.displayName =
+        SelectPrimitive.ScrollDownButton.displayName
+
+      const SelectContent = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.Content>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
+      >(({ className, children, position = "popper", ...props }, ref) => (
+        <SelectPrimitive.Portal>
+          <SelectPrimitive.Content
+            ref={ref}
+            className={cn(
+              "relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]",
+              position === "popper" &&
+                "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+              className
+            )}
+            position={position}
+            {...props}
+          >
+            <SelectScrollUpButton />
+            <SelectPrimitive.Viewport
+              className={cn(
+                "p-1",
+                position === "popper" &&
+                  "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+              )}
+            >
+              {children}
+            </SelectPrimitive.Viewport>
+            <SelectScrollDownButton />
+          </SelectPrimitive.Content>
+        </SelectPrimitive.Portal>
+      ))
+
+      SelectContent.displayName = SelectPrimitive.Content.displayName
+
+
+      const SelectLabel = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.Label>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>
+      >(({ className, ...props }, ref) => (
+        <SelectPrimitive.Label
+          ref={ref}
+          className={cn("px-2 py-1.5 text-sm font-semibold", className)}
+          {...props}
+        />
+      ))
+
+      SelectLabel.displayName = SelectPrimitive.Label.displayName
+
+
+      const SelectItem = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.Item>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
+      >(({ className, children, ...props }, ref) => (
+        <SelectPrimitive.Item
+          ref={ref}
+          className={cn(
+            "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+            className
+          )}
+          {...props}
+        >
+          <span className="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
+            <SelectPrimitive.ItemIndicator>
+              <Check className="h-4 w-4" />
+            </SelectPrimitive.ItemIndicator>
+          </span>
+          <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+        </SelectPrimitive.Item>
+      ))
+
+      SelectItem.displayName = SelectPrimitive.Item.displayName
+
+
+      const SelectSeparator = React.forwardRef<
+        React.ElementRef<typeof SelectPrimitive.Separator>,
+        React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
+      >(({ className, ...props }, ref) => (
+        <SelectPrimitive.Separator
+          ref={ref}
+          className={cn("-mx-1 my-1 h-px bg-muted", className)}
+          {...props}
+        />
+      ))
+
+      SelectSeparator.displayName = SelectPrimitive.Separator.displayName
+
+
+      export {
+        Select,
+        SelectGroup,
+        SelectValue,
+        SelectTrigger,
+        SelectContent,
+        SelectLabel,
+        SelectItem,
+        SelectSeparator,
+        SelectScrollUpButton,
+        SelectScrollDownButton,
+      }
+
+    components/ui/badge.tsx: |+
+      import * as React from "react"
+      import { cva, type VariantProps } from "class-variance-authority"
+
+      import { cn } from "@/lib/utils"
+
+      const badgeVariants = cva(
+        "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        {
+          variants: {
+            variant: {
+              default:
+                "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
+              secondary:
+                "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+              destructive:
+                "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
+              outline: "text-foreground",
+            },
+          },
+          defaultVariants: {
+            variant: "default",
+          },
+        }
+      )
+
+      export interface BadgeProps
+        extends React.HTMLAttributes<HTMLDivElement>,
+          VariantProps<typeof badgeVariants> {}
+
+      function Badge({ className, variant, ...props }: BadgeProps) {
+        return (
+          <div className={cn(badgeVariants({ variant }), className)} {...props} />
+        )
+      }
+
+      export { Badge, badgeVariants }
+
+    components/Header.tsx: |
+      import { Link } from 'react-router-dom';
+      import { SearchBar } from '@/components/SearchBar';
+
+      export function Header() {
+        return (
+          <header className="border-b bg-white">
+            <div className="container mx-auto px-4 py-4">
+              <div className="flex items-center justify-between gap-8">
+                <Link to="/" className="text-2xl font-bold text-blue-600">
+                  Quidditch Stats
+                </Link>
+                <SearchBar />
+                <nav className="flex gap-6">
+                  <Link to="/leagues" className="text-sm font-medium hover:text-blue-600 transition-colors">
+                    Leagues
+                  </Link>
+                  <Link to="/teams" className="text-sm font-medium hover:text-blue-600 transition-colors">
+                    Teams
+                  </Link>
+                  <Link to="/players" className="text-sm font-medium hover:text-blue-600 transition-colors">
+                    Players
+                  </Link>
+                  <Link to="/matches" className="text-sm font-medium hover:text-blue-600 transition-colors">
+                    Matches
+                  </Link>
+                </nav>
+              </div>
+            </div>
+          </header>
+        );
+      }
+    pages/LeagueDetailPage.tsx: >
+      import { useParams } from 'react-router-dom';
+
+      import { useLoadAction } from '@uibakery/data';
+
+      import { useState, useEffect } from 'react';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell }
+      from '@/components/ui/table';
+
+      import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue }
+      from '@/components/ui/select';
+
+      import { Link } from 'react-router-dom';
+
+      import loadLeagueDetailAction from '@/actions/loadLeagueDetail';
+
+      import loadSeasonsAction from '@/actions/loadSeasons';
+
+      import loadStandingsAction from '@/actions/loadStandings';
+
+      import loadMostRecentSeasonAction from '@/actions/loadMostRecentSeason';
+
+
+      type League = {
+        LeagueID: number;
+        LeagueName: string;
+        LeagueTier: number;
+        ValidFromDt: string;
+        ValidToDt: string;
+      };
+
+
+      type Standing = {
+        FullName: string;
+        SeasonID: number;
+        totalgamesplayed: number;
+        totalpoints: number;
+        GoalsFor: number;
+        GoalsAgainst: number;
+        GoalDifferential: number;
+        homepoints: number;
+        awaypoints: number;
+        neutralpoints: number;
+        homegamesplayed: number;
+        awaygamesplayed: number;
+        neutralgamesplayed: number;
+      };
+
+
+      type Season = {
+        SeasonID: number;
+      };
+
+
+      type MaxSeason = {
+        MaxSeason: number;
+      };
+
+
+      export function LeagueDetailPage() {
+        const { leagueId } = useParams<{ leagueId: string }>();
+        const [selectedSeason, setSelectedSeason] = useState<number | null>(null);
+
+        const [leagueData, loadingLeague] = useLoadAction(loadLeagueDetailAction, [], { leagueId });
+        const [seasons, loadingSeasons] = useLoadAction(loadSeasonsAction, [], {});
+        const [maxSeasonData] = useLoadAction(loadMostRecentSeasonAction, [], {});
+        const [standings, loadingStandings, error] = useLoadAction(
+          loadStandingsAction,
+          [],
+          { seasonId: selectedSeason }
+        );
+
+        const typedMaxSeason = (maxSeasonData as MaxSeason[])[0]?.MaxSeason;
+
+        useEffect(() => {
+          if (typedMaxSeason && selectedSeason === null) {
+            setSelectedSeason(typedMaxSeason);
+          }
+        }, [typedMaxSeason, selectedSeason]);
+
+        if (loadingLeague || loadingSeasons || loadingStandings) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center">Loading...</p>
+            </div>
+          );
+        }
+
+        if (error) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">Error loading league: {error.message}</p>
+            </div>
+          );
+        }
+
+        const typedLeague = (leagueData as League[])[0];
+        const typedSeasons = seasons as Season[];
+        const typedStandings = standings as Standing[];
+
+        if (!typedLeague) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">League not found</p>
+            </div>
+          );
+        }
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <h1 className="text-3xl font-bold mb-6">{typedLeague.LeagueName}</h1>
+
+            <Card>
+              <CardHeader className="flex-row items-center justify-between">
+                <CardTitle className="text-2xl">Standings</CardTitle>
+                <Select
+                  value={selectedSeason?.toString() || ''}
+                  onValueChange={(value) => setSelectedSeason(parseInt(value))}
+                >
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue placeholder="Select Season" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {typedSeasons.map((season) => (
+                      <SelectItem key={season.SeasonID} value={season.SeasonID.toString()}>
+                        {season.SeasonID - 1}-{season.SeasonID}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </CardHeader>
+              <CardContent className="p-6">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Team</TableHead>
+                      <TableHead className="text-right">GP</TableHead>
+                      <TableHead className="text-right">Pts</TableHead>
+                      <TableHead className="text-right">GF</TableHead>
+                      <TableHead className="text-right">GA</TableHead>
+                      <TableHead className="text-right">GD</TableHead>
+                      <TableHead className="text-right">Home</TableHead>
+                      <TableHead className="text-right">Away</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {typedStandings.map((standing, index) => (
+                      <TableRow key={`${standing.FullName}-${standing.SeasonID}-${index}`}>
+                        <TableCell className="font-medium">
+                          <Link to={`/teams/${standing.FullName}`} className="hover:text-blue-600">
+                            {standing.FullName}
+                          </Link>
+                        </TableCell>
+                        <TableCell className="text-right">{standing.totalgamesplayed}</TableCell>
+                        <TableCell className="text-right font-semibold">{standing.totalpoints}</TableCell>
+                        <TableCell className="text-right">{standing.GoalsFor}</TableCell>
+                        <TableCell className="text-right">{standing.GoalsAgainst}</TableCell>
+                        <TableCell className="text-right">{standing.GoalDifferential}</TableCell>
+                        <TableCell className="text-right">{standing.homepoints}</TableCell>
+                        <TableCell className="text-right">{standing.awaypoints}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
+        );
+      }
+    pages/TeamsPage.tsx: >
+      import { useLoadAction } from '@uibakery/data';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell }
+      from '@/components/ui/table';
+
+      import { Link } from 'react-router-dom';
+
+      import loadTeamsAction from '@/actions/loadTeams';
+
+
+      type Team = {
+        TeamID: number;
+        FullName: string;
+        City: string;
+        Country: string;
+        LeagueName: string;
+        SeasonID: number;
+        totalpoints: number;
+      };
+
+
+      export function TeamsPage() {
+        const [teams, loading, error] = useLoadAction(loadTeamsAction, [], {});
+
+        if (loading) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center">Loading teams...</p>
+            </div>
+          );
+        }
+
+        if (error) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">Error loading teams: {error.message}</p>
+            </div>
+          );
+        }
+
+        const typedTeams = teams as Team[];
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl">All Teams</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Team</TableHead>
+                      <TableHead>League</TableHead>
+                      <TableHead>Location</TableHead>
+                      <TableHead className="text-right">Recent Points</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {typedTeams.map((team) => (
+                      <TableRow key={team.TeamID}>
+                        <TableCell className="font-medium">
+                          <Link to={`/teams/${team.FullName}`} className="hover:text-blue-600">
+                            {team.FullName}
+                          </Link>
+                        </TableCell>
+                        <TableCell>{team.LeagueName || 'N/A'}</TableCell>
+                        <TableCell>
+                          {team.City}, {team.Country}
+                        </TableCell>
+                        <TableCell className="text-right">{team.totalpoints || 'N/A'}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
+        );
+      }
+    pages/PlayersPage.tsx: |
+      export function PlayersPage() {
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <h1 className="text-3xl font-bold mb-6">Players</h1>
+            <p className="text-gray-600">Players page coming soon...</p>
+          </div>
+        );
+      }
+    pages/MatchesPage.tsx: |
+      export function MatchesPage() {
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <h1 className="text-3xl font-bold mb-6">Matches</h1>
+            <p className="text-gray-600">Matches page coming soon...</p>
+          </div>
+        );
+      }
+    actions/loadRandomPlayers.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadRandomPlayers() {
+        return action('loadRandomPlayers', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "PlayerID",
+              "PlayerName",
+              "Position",
+              "FirstName",
+              "LastName"
+            FROM public.players
+            ORDER BY RANDOM()
+            LIMIT 6;
+          `,
+        });
+      }
+
+      export default loadRandomPlayers;
+    actions/loadRandomLeagueStandings.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadRandomLeagueStandings() {
+        return action('loadRandomLeagueStandings', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            WITH RandomSeason AS (
+              SELECT "SeasonID"
+              FROM public.standings
+              ORDER BY RANDOM()
+              LIMIT 1
+            )
+            SELECT 
+              "FullName",
+              "SeasonID",
+              totalgamesplayed,
+              totalpoints,
+              "GoalsFor",
+              "GoalsAgainst",
+              ("GoalsFor" - "GoalsAgainst") as "GoalDifferential"
+            FROM public.standings
+            WHERE "SeasonID" = (SELECT "SeasonID" FROM RandomSeason)
+            ORDER BY totalpoints DESC, ("GoalsFor" - "GoalsAgainst") DESC
+            LIMIT 10;
+          `,
+        });
+      }
+
+      export default loadRandomLeagueStandings;
+    pages/DashboardPage.tsx: >
+      import { useLoadAction } from '@uibakery/data';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell }
+      from '@/components/ui/table';
+
+      import { Link } from 'react-router-dom';
+
+      import loadRandomPlayersAction from '@/actions/loadRandomPlayers';
+
+      import loadRandomLeagueStandingsAction from
+      '@/actions/loadRandomLeagueStandings';
+
+
+      type Player = {
+        PlayerID: number;
+        PlayerName: string;
+        Position: string;
+        FirstName: string;
+        LastName: string;
+      };
+
+
+      type Standing = {
+        FullName: string;
+        SeasonID: number;
+        totalgamesplayed: number;
+        totalpoints: number;
+        GoalsFor: number;
+        GoalsAgainst: number;
+        GoalDifferential: number;
+      };
+
+
+      export function DashboardPage() {
+        const [players, loadingPlayers] = useLoadAction(loadRandomPlayersAction, [], {});
+        const [standings, loadingStandings] = useLoadAction(loadRandomLeagueStandingsAction, [], {});
+
+        const typedPlayers = players as Player[];
+        const typedStandings = standings as Standing[];
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Featured Players */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Featured Players</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  {loadingPlayers ? (
+                    <p className="text-sm text-gray-500">Loading...</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {typedPlayers.map((player) => (
+                        <Link
+                          key={player.PlayerID}
+                          to={`/players/${player.PlayerID}`}
+                          className="block hover:bg-gray-50 p-2 rounded transition-colors"
+                        >
+                          <div className="font-medium text-blue-600 hover:underline">
+                            {player.FirstName} {player.LastName}
+                          </div>
+                          <div className="text-sm text-gray-600">{player.Position}</div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* League Standings Preview */}
+              <Card className="lg:col-span-1">
+                <CardHeader>
+                  <CardTitle>League Standings</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  {loadingStandings ? (
+                    <p className="text-sm text-gray-500">Loading...</p>
+                  ) : (
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Team</TableHead>
+                          <TableHead className="text-right">Pts</TableHead>
+                          <TableHead className="text-right">GD</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {typedStandings.map((standing, index) => (
+                          <TableRow key={`${standing.FullName}-${index}`}>
+                            <TableCell className="font-medium">
+                              <Link to={`/teams/${standing.FullName}`} className="hover:text-blue-600">
+                                {standing.FullName}
+                              </Link>
+                            </TableCell>
+                            <TableCell className="text-right">{standing.totalpoints}</TableCell>
+                            <TableCell className="text-right">{standing.GoalDifferential}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* News & Announcements */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>News & Announcements</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="border-b pb-4">
+                      <h3 className="font-semibold text-sm mb-1">Welcome to Quidditch Stats</h3>
+                      <p className="text-sm text-gray-600">
+                        Your comprehensive source for Quidditch league statistics, player profiles, and match results.
+                      </p>
+                      <p className="text-xs text-gray-500 mt-1">February 15, 2026</p>
+                    </div>
+                    <div className="border-b pb-4">
+                      <h3 className="font-semibold text-sm mb-1">Season Updates</h3>
+                      <p className="text-sm text-gray-600">
+                        Check out the latest standings and player statistics across all leagues.
+                      </p>
+                      <p className="text-xs text-gray-500 mt-1">February 10, 2026</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm mb-1">New Features Coming Soon</h3>
+                      <p className="text-sm text-gray-600">
+                        Enhanced match analytics and player comparison tools are in development.
+                      </p>
+                      <p className="text-xs text-gray-500 mt-1">February 5, 2026</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        );
+      }
+    pages/LeaguesListPage.tsx: >
+      import { useLoadAction } from '@uibakery/data';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Link } from 'react-router-dom';
+
+      import loadLeaguesAction from '@/actions/loadLeagues';
+
+
+      type League = {
+        LeagueID: number;
+        LeagueName: string;
+        LeagueTier: number;
+        ValidFromDt: string;
+        ValidToDt: string;
+      };
+
+
+      export function LeaguesListPage() {
+        const [leagues, loading, error] = useLoadAction(loadLeaguesAction, [], {});
+
+        if (loading) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center">Loading leagues...</p>
+            </div>
+          );
+        }
+
+        if (error) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">Error loading leagues: {error.message}</p>
+            </div>
+          );
+        }
+
+        const typedLeagues = leagues as League[];
+
+        const cups = typedLeagues.filter((l) => l.LeagueTier === 0);
+        const international = typedLeagues.filter(
+          (l) => l.LeagueName.includes('World Cup')
+        );
+        const popularLeagues = typedLeagues.filter((l) => l.LeagueTier === 1);
+        const otherLeagues = typedLeagues.filter((l) => l.LeagueTier === 2);
+
+        const renderLeagueSection = (title: string, leagueList: League[]) => (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="text-xl">{title}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {leagueList.map((league) => (
+                  <Link
+                    key={league.LeagueID}
+                    to={`/leagues/${league.LeagueID}`}
+                    className="block p-3 hover:bg-gray-50 rounded border border-gray-200 hover:border-blue-400 transition-colors"
+                  >
+                    <div className="font-medium text-blue-600 hover:underline">
+                      {league.LeagueName}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        );
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <h1 className="text-3xl font-bold mb-6">Quidditch Leagues</h1>
+            {international.length > 0 && renderLeagueSection('International', international)}
+            {cups.length > 0 && renderLeagueSection('Cups', cups)}
+            {popularLeagues.length > 0 && renderLeagueSection('Popular Leagues', popularLeagues)}
+            {otherLeagues.length > 0 && renderLeagueSection('Other Leagues', otherLeagues)}
+          </div>
+        );
+      }
+    pages/PlayerDetailPage.tsx: >
+      import { useParams } from 'react-router-dom';
+
+      import { useLoadAction } from '@uibakery/data';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell }
+      from '@/components/ui/table';
+
+      import { Avatar, AvatarFallback, AvatarImage } from
+      '@/components/ui/avatar';
+
+      import loadPlayerDetailAction from '@/actions/loadPlayerDetail';
+
+      import loadPlayerStatsAction from '@/actions/loadPlayerStats';
+
+      import loadPlayerRecentTeamAction from '@/actions/loadPlayerRecentTeam';
+
+      import loadPlayerAggregateStatsAction from
+      '@/actions/loadPlayerAggregateStats';
+
+
+      type Player = {
+        PlayerID: number;
+        PlayerName: string;
+        FirstName: string;
+        LastName: string;
+        Position: string;
+        DOB: string;
+        Height: number;
+        Weight: number;
+        Handedness: string;
+        Gender: string;
+        Nation: string;
+      };
+
+
+      type PlayerStat = {
+        PlayerName: string;
+        Position: string;
+        SeasonID: number;
+        LeagueName: string;
+        GamesPlayed: number;
+        Goals: number;
+        GoldenSnitchCatches: number;
+        KeeperSaves: number;
+        KeeperShotsFaced: number;
+      };
+
+
+      type AggregateStat = {
+        team: string;
+        competition: string;
+        TotalGames: number;
+        TotalGoals: number;
+        TotalSnitches: number;
+        TotalSaves: number;
+        TotalShotsFaced: number;
+      };
+
+
+      type Team = {
+        FullName: string;
+      };
+
+
+      export function PlayerDetailPage() {
+        const { playerId } = useParams<{ playerId: string }>();
+
+        const [playerData, loadingPlayer] = useLoadAction(loadPlayerDetailAction, [], { playerId });
+        const typedPlayer = (playerData as Player[])[0];
+
+        const [stats, loadingStats] = useLoadAction(
+          loadPlayerStatsAction,
+          [],
+          { playerName: typedPlayer?.PlayerName }
+        );
+        const typedStats = stats as PlayerStat[];
+
+        const [aggregateStats, loadingAggregate] = useLoadAction(
+          loadPlayerAggregateStatsAction,
+          [],
+          { playerName: typedPlayer?.PlayerName }
+        );
+        const typedAggregateStats = aggregateStats as AggregateStat[];
+
+        const [teamData] = useLoadAction(
+          loadPlayerRecentTeamAction,
+          [],
+          { playerName: typedPlayer?.PlayerName }
+        );
+        const recentTeam = (teamData as Team[])[0]?.FullName;
+
+        if (loadingPlayer) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center">Loading player...</p>
+            </div>
+          );
+        }
+
+        if (!typedPlayer) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">Player not found</p>
+            </div>
+          );
+        }
+
+        const initials = `${typedPlayer.FirstName?.[0] || ''}${typedPlayer.LastName?.[0] || ''}`;
+
+        const careerTotals = typedAggregateStats.reduce(
+          (acc, stat) => ({
+            TotalGames: acc.TotalGames + (stat.TotalGames || 0),
+            TotalGoals: acc.TotalGoals + (stat.TotalGoals || 0),
+            TotalSnitches: acc.TotalSnitches + (stat.TotalSnitches || 0),
+            TotalSaves: acc.TotalSaves + (stat.TotalSaves || 0),
+            TotalShotsFaced: acc.TotalShotsFaced + (stat.TotalShotsFaced || 0),
+          }),
+          { TotalGames: 0, TotalGoals: 0, TotalSnitches: 0, TotalSaves: 0, TotalShotsFaced: 0 }
+        );
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <Card className="mb-6">
+              <CardContent className="p-6">
+                <div className="flex gap-6 items-start">
+                  <Avatar className="h-32 w-32">
+                    <AvatarImage src="/assets/images/default.svg" alt={typedPlayer.PlayerName} />
+                    <AvatarFallback className="text-3xl">{initials}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <h1 className="text-3xl font-bold mb-4">
+                      {typedPlayer.FirstName} {typedPlayer.LastName}
+                    </h1>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div>
+                        <span className="text-sm text-gray-600">Position:</span>
+                        <span className="ml-2 font-medium">{typedPlayer.Position}</span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">Nationality:</span>
+                        <span className="ml-2 font-medium">{typedPlayer.Nation || 'N/A'}</span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">Date of Birth:</span>
+                        <span className="ml-2 font-medium">
+                          {typedPlayer.DOB ? new Date(typedPlayer.DOB).toLocaleDateString() : 'N/A'}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">Height:</span>
+                        <span className="ml-2 font-medium">{typedPlayer.Height || 'N/A'} cm</span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">Weight:</span>
+                        <span className="ml-2 font-medium">{typedPlayer.Weight || 'N/A'} kg</span>
+                      </div>
+                      <div>
+                        <span className="text-sm text-gray-600">Recent Team:</span>
+                        <span className="ml-2 font-medium">{recentTeam || 'N/A'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle>Career Statistics by Team/Competition</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                {loadingAggregate ? (
+                  <p className="text-sm text-gray-500">Loading statistics...</p>
+                ) : typedAggregateStats.length === 0 ? (
+                  <p className="text-sm text-gray-500">No statistics available</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Team</TableHead>
+                        <TableHead>Competition</TableHead>
+                        <TableHead className="text-right">GP</TableHead>
+                        {typedPlayer.Position?.toLowerCase().includes('chaser') && (
+                          <TableHead className="text-right">Goals</TableHead>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('seeker') && (
+                          <TableHead className="text-right">Snitches</TableHead>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('keeper') && (
+                          <>
+                            <TableHead className="text-right">Saves</TableHead>
+                            <TableHead className="text-right">Shots Faced</TableHead>
+                          </>
+                        )}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {typedAggregateStats.map((stat, index) => (
+                        <TableRow key={`${stat.team}-${stat.competition}-${index}`}>
+                          <TableCell className="font-medium">{stat.team}</TableCell>
+                          <TableCell>{stat.competition}</TableCell>
+                          <TableCell className="text-right">{stat.TotalGames}</TableCell>
+                          {typedPlayer.Position?.toLowerCase().includes('chaser') && (
+                            <TableCell className="text-right">{stat.TotalGoals}</TableCell>
+                          )}
+                          {typedPlayer.Position?.toLowerCase().includes('seeker') && (
+                            <TableCell className="text-right">{stat.TotalSnitches}</TableCell>
+                          )}
+                          {typedPlayer.Position?.toLowerCase().includes('keeper') && (
+                            <>
+                              <TableCell className="text-right">{stat.TotalSaves}</TableCell>
+                              <TableCell className="text-right">{stat.TotalShotsFaced}</TableCell>
+                            </>
+                          )}
+                        </TableRow>
+                      ))}
+                      <TableRow className="font-bold bg-gray-50">
+                        <TableCell colSpan={2}>Career Totals</TableCell>
+                        <TableCell className="text-right">{careerTotals.TotalGames}</TableCell>
+                        {typedPlayer.Position?.toLowerCase().includes('chaser') && (
+                          <TableCell className="text-right">{careerTotals.TotalGoals}</TableCell>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('seeker') && (
+                          <TableCell className="text-right">{careerTotals.TotalSnitches}</TableCell>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('keeper') && (
+                          <>
+                            <TableCell className="text-right">{careerTotals.TotalSaves}</TableCell>
+                            <TableCell className="text-right">{careerTotals.TotalShotsFaced}</TableCell>
+                          </>
+                        )}
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Year-by-Year Statistics</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                {loadingStats ? (
+                  <p className="text-sm text-gray-500">Loading statistics...</p>
+                ) : typedStats.length === 0 ? (
+                  <p className="text-sm text-gray-500">No statistics available</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Season</TableHead>
+                        <TableHead>League</TableHead>
+                        <TableHead className="text-right">GP</TableHead>
+                        {typedPlayer.Position?.toLowerCase().includes('chaser') && (
+                          <TableHead className="text-right">Goals</TableHead>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('seeker') && (
+                          <TableHead className="text-right">Snitches</TableHead>
+                        )}
+                        {typedPlayer.Position?.toLowerCase().includes('keeper') && (
+                          <>
+                            <TableHead className="text-right">Saves</TableHead>
+                            <TableHead className="text-right">Shots Faced</TableHead>
+                          </>
+                        )}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {typedStats.map((stat, index) => (
+                        <TableRow key={`${stat.SeasonID}-${stat.LeagueName}-${index}`}>
+                          <TableCell>{stat.SeasonID - 1}-{stat.SeasonID}</TableCell>
+                          <TableCell>{stat.LeagueName}</TableCell>
+                          <TableCell className="text-right">{stat.GamesPlayed}</TableCell>
+                          {typedPlayer.Position?.toLowerCase().includes('chaser') && (
+                            <TableCell className="text-right">{stat.Goals}</TableCell>
+                          )}
+                          {typedPlayer.Position?.toLowerCase().includes('seeker') && (
+                            <TableCell className="text-right">{stat.GoldenSnitchCatches}</TableCell>
+                          )}
+                          {typedPlayer.Position?.toLowerCase().includes('keeper') && (
+                            <>
+                              <TableCell className="text-right">{stat.KeeperSaves}</TableCell>
+                              <TableCell className="text-right">{stat.KeeperShotsFaced}</TableCell>
+                            </>
+                          )}
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        );
+      }
+    components/ui/input.tsx: >+
+      import * as React from "react"
+
+
+      import { cn } from "@/lib/utils"
+
+
+      const Input = React.forwardRef<HTMLInputElement,
+      React.ComponentProps<"input">>(
+        ({ className, type, ...props }, ref) => {
+          return (
+            <input
+              type={type}
+              className={cn(
+                "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+                className
+              )}
+              ref={ref}
+              {...props}
+            />
+          )
+        }
+      )
+
+      Input.displayName = "Input"
+
+
+      export { Input }
+
+    components/ui/avatar.tsx: |+
+      import * as React from "react"
+      import * as AvatarPrimitive from "@radix-ui/react-avatar"
+
+      import { cn } from "@/lib/utils"
+
+      const Avatar = React.forwardRef<
+        React.ElementRef<typeof AvatarPrimitive.Root>,
+        React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
+      >(({ className, ...props }, ref) => (
+        <AvatarPrimitive.Root
+          ref={ref}
+          className={cn(
+            "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+            className
+          )}
+          {...props}
+        />
+      ))
+      Avatar.displayName = AvatarPrimitive.Root.displayName
+
+      const AvatarImage = React.forwardRef<
+        React.ElementRef<typeof AvatarPrimitive.Image>,
+        React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
+      >(({ className, ...props }, ref) => (
+        <AvatarPrimitive.Image
+          ref={ref}
+          className={cn("aspect-square h-full w-full", className)}
+          {...props}
+        />
+      ))
+      AvatarImage.displayName = AvatarPrimitive.Image.displayName
+
+      const AvatarFallback = React.forwardRef<
+        React.ElementRef<typeof AvatarPrimitive.Fallback>,
+        React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
+      >(({ className, ...props }, ref) => (
+        <AvatarPrimitive.Fallback
+          ref={ref}
+          className={cn(
+            "flex h-full w-full items-center justify-center rounded-full bg-muted",
+            className
+          )}
+          {...props}
+        />
+      ))
+      AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
+
+      export { Avatar, AvatarImage, AvatarFallback }
+
+    actions/searchAll.ts: |
+      import { action } from '@uibakery/data';
+
+      function searchAll() {
+        return action('searchAll', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              'player' as type,
+              "PlayerID"::text as id,
+              "FirstName" || ' ' || "LastName" as name
+            FROM public.players
+            WHERE 
+              COALESCE({{params.query}}, '') = ''
+              OR LOWER("FirstName" || ' ' || "LastName") LIKE LOWER('%' || {{params.query}} || '%')
+            
+            UNION ALL
+            
+            SELECT 
+              'team' as type,
+              "TeamID"::text as id,
+              "FullName" as name
+            FROM public.teams
+            WHERE 
+              COALESCE({{params.query}}, '') = ''
+              OR LOWER("FullName") LIKE LOWER('%' || {{params.query}} || '%')
+            
+            UNION ALL
+            
+            SELECT 
+              'league' as type,
+              "LeagueID"::text as id,
+              "LeagueName" as name
+            FROM public.leagues
+            WHERE 
+              COALESCE({{params.query}}, '') = ''
+              OR LOWER("LeagueName") LIKE LOWER('%' || {{params.query}} || '%')
+            
+            LIMIT 20;
+          `,
+        });
+      }
+
+      export default searchAll;
+    actions/loadPlayerDetail.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadPlayerDetail() {
+        return action('loadPlayerDetail', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              p."PlayerID",
+              p."PlayerName",
+              p."FirstName",
+              p."LastName",
+              p."Position",
+              p."DOB",
+              p."Height",
+              p."Weight",
+              p."Handedness",
+              p."Gender",
+              n."Nation"
+            FROM public.players p
+            LEFT JOIN public.nations n ON p."NationalityID" = n."NationID"
+            WHERE p."PlayerID" = {{params.playerId}}::int;
+          `,
+        });
+      }
+
+      export default loadPlayerDetail;
+    actions/loadPlayerStats.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadPlayerStats() {
+        return action('loadPlayerStats', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "PlayerName",
+              "Position",
+              "SeasonID",
+              "LeagueName",
+              "GamesPlayed",
+              "Goals",
+              "GoldenSnitchCatches",
+              "KeeperSaves",
+              "KeeperShotsFaced"
+            FROM public.stats
+            WHERE "PlayerName" = {{params.playerName}}
+            ORDER BY "SeasonID" DESC, "LeagueName" ASC;
+          `,
+        });
+      }
+
+      export default loadPlayerStats;
+    actions/loadPlayerRecentTeam.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadPlayerRecentTeam() {
+        return action('loadPlayerRecentTeam', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT DISTINCT "FullName"
+            FROM public.stats
+            WHERE "PlayerName" = {{params.playerName}}
+            ORDER BY "FullName" DESC
+            LIMIT 1;
+          `,
+        });
+      }
+
+      export default loadPlayerRecentTeam;
+    actions/loadLeagueDetail.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadLeagueDetail() {
+        return action('loadLeagueDetail', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "LeagueID",
+              "LeagueName",
+              "LeagueTier",
+              "ValidFromDt",
+              "ValidToDt"
+            FROM public.leagues
+            WHERE "LeagueID" = {{params.leagueId}}::int;
+          `,
+        });
+      }
+
+      export default loadLeagueDetail;
+    actions/loadLeagueStandings.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadLeagueStandings() {
+        return action('loadLeagueStandings', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              s."FullName",
+              s."SeasonID",
+              s.totalgamesplayed,
+              s.totalpoints,
+              s."GoalsFor",
+              s."GoalsAgainst",
+              (s."GoalsFor" - s."GoalsAgainst") as "GoalDifferential"
+            FROM public.stats s
+            WHERE s."LeagueName" = {{params.leagueName}}
+            GROUP BY s."FullName", s."SeasonID", s.totalgamesplayed, s.totalpoints, s."GoalsFor", s."GoalsAgainst"
+            ORDER BY s.totalpoints DESC, (s."GoalsFor" - s."GoalsAgainst") DESC;
+          `,
+        });
+      }
+
+      export default loadLeagueStandings;
+    components/SearchBar.tsx: |
+      import { useState, useEffect } from 'react';
+      import { useNavigate } from 'react-router-dom';
+      import { useLoadAction } from '@uibakery/data';
+      import { Input } from '@/components/ui/input';
+      import { Card } from '@/components/ui/card';
+      import searchAllAction from '@/actions/searchAll';
+
+      type SearchResult = {
+        type: string;
+        id: string;
+        name: string;
+      };
+
+      export function SearchBar() {
+        const navigate = useNavigate();
+        const [query, setQuery] = useState('');
+        const [showResults, setShowResults] = useState(false);
+        
+        const [results] = useLoadAction(searchAllAction, [], { query });
+        const typedResults = results as SearchResult[];
+
+        useEffect(() => {
+          setShowResults(query.length > 0 && typedResults.length > 0);
+        }, [query, typedResults.length]);
+
+        const handleSelect = (result: SearchResult) => {
+          if (result.type === 'player') {
+            navigate(`/players/${result.id}`);
+          } else if (result.type === 'team') {
+            navigate(`/teams/${result.id}`);
+          } else if (result.type === 'league') {
+            navigate(`/leagues/${result.id}`);
+          }
+          setQuery('');
+          setShowResults(false);
+        };
+
+        return (
+          <div className="relative w-80">
+            <Input
+              type="text"
+              placeholder="Search players, teams, leagues..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onBlur={() => setTimeout(() => setShowResults(false), 200)}
+              onFocus={() => query.length > 0 && setShowResults(true)}
+              className="w-full"
+            />
+            {showResults && (
+              <Card className="absolute top-full mt-1 w-full z-50 max-h-96 overflow-y-auto">
+                <div className="p-2">
+                  {typedResults.map((result, index) => (
+                    <button
+                      key={`${result.type}-${result.id}-${index}`}
+                      onClick={() => handleSelect(result)}
+                      className="w-full text-left px-3 py-2 hover:bg-gray-100 rounded flex items-center gap-2"
+                    >
+                      <span className="text-xs text-gray-500 uppercase w-16">{result.type}</span>
+                      <span>{result.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </Card>
+            )}
+          </div>
+        );
+      }
+    actions/loadTeams.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadTeams() {
+        return action('loadTeams', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              t."TeamID",
+              t."FullName",
+              t."City",
+              t."Country",
+              l."LeagueName",
+              s."SeasonID",
+              s.totalpoints
+            FROM public.teams t
+            LEFT JOIN public.leagues l ON t."LeagueID" = l."LeagueID"
+            LEFT JOIN LATERAL (
+              SELECT "SeasonID", totalpoints
+              FROM public.standings st
+              WHERE st."FullName" = t."FullName"
+              ORDER BY "SeasonID" DESC
+              LIMIT 1
+            ) s ON true
+            ORDER BY t."FullName" ASC;
+          `,
+        });
+      }
+
+      export default loadTeams;
+    actions/loadTeamDetail.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadTeamDetail() {
+        return action('loadTeamDetail', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "TeamID",
+              "FullName",
+              "Nickname",
+              "City",
+              "Country",
+              "LeagueID"
+            FROM public.teams
+            WHERE "FullName" = {{params.teamName}};
+          `,
+        });
+      }
+
+      export default loadTeamDetail;
+    actions/loadTeamRoster.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadTeamRoster() {
+        return action('loadTeamRoster', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT DISTINCT
+              s."PlayerName",
+              s."Position",
+              SUM(s."GamesPlayed") as "TotalGames",
+              SUM(s."Goals") as "TotalGoals",
+              SUM(s."GoldenSnitchCatches") as "TotalSnitches",
+              SUM(s."KeeperSaves") as "TotalSaves",
+              SUM(s."KeeperShotsFaced") as "TotalShotsFaced"
+            FROM public.stats s
+            WHERE s."FullName" = {{params.teamName}}
+            GROUP BY s."PlayerName", s."Position"
+            ORDER BY s."Position" ASC, s."PlayerName" ASC;
+          `,
+        });
+      }
+
+      export default loadTeamRoster;
+    actions/loadPlayerAggregateStats.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadPlayerAggregateStats() {
+        return action('loadPlayerAggregateStats', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT 
+              "FullName" as team,
+              "LeagueName" as competition,
+              SUM("GamesPlayed") as "TotalGames",
+              SUM("Goals") as "TotalGoals",
+              SUM("GoldenSnitchCatches") as "TotalSnitches",
+              SUM("KeeperSaves") as "TotalSaves",
+              SUM("KeeperShotsFaced") as "TotalShotsFaced"
+            FROM public.stats
+            WHERE "PlayerName" = {{params.playerName}}
+            GROUP BY "FullName", "LeagueName"
+            ORDER BY "FullName" ASC, "LeagueName" ASC;
+          `,
+        });
+      }
+
+      export default loadPlayerAggregateStats;
+    actions/loadMostRecentSeason.ts: |
+      import { action } from '@uibakery/data';
+
+      function loadMostRecentSeason() {
+        return action('loadMostRecentSeason', 'SQL', {
+          datasourceName: 'Quidditch Stats Database',
+          query: `
+            SELECT MAX("SeasonID") as "MaxSeason"
+            FROM public.standings;
+          `,
+        });
+      }
+
+      export default loadMostRecentSeason;
+    pages/TeamDetailPage.tsx: >
+      import { useParams } from 'react-router-dom';
+
+      import { useLoadAction } from '@uibakery/data';
+
+      import { Card, CardHeader, CardTitle, CardContent } from
+      '@/components/ui/card';
+
+      import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell }
+      from '@/components/ui/table';
+
+      import loadTeamDetailAction from '@/actions/loadTeamDetail';
+
+      import loadTeamRosterAction from '@/actions/loadTeamRoster';
+
+
+      type Team = {
+        TeamID: number;
+        FullName: string;
+        Nickname: string;
+        City: string;
+        Country: string;
+        LeagueID: number;
+      };
+
+
+      type RosterPlayer = {
+        PlayerName: string;
+        Position: string;
+        TotalGames: number;
+        TotalGoals: number;
+        TotalSnitches: number;
+        TotalSaves: number;
+        TotalShotsFaced: number;
+      };
+
+
+      export function TeamDetailPage() {
+        const { teamName } = useParams<{ teamName: string }>();
+
+        const [teamData, loadingTeam] = useLoadAction(loadTeamDetailAction, [], { teamName });
+        const [roster, loadingRoster] = useLoadAction(loadTeamRosterAction, [], { teamName });
+
+        if (loadingTeam || loadingRoster) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center">Loading team...</p>
+            </div>
+          );
+        }
+
+        const typedTeam = (teamData as Team[])[0];
+        const typedRoster = roster as RosterPlayer[];
+
+        if (!typedTeam) {
+          return (
+            <div className="container mx-auto px-4 py-8">
+              <p className="text-center text-red-600">Team not found</p>
+            </div>
+          );
+        }
+
+        return (
+          <div className="container mx-auto px-4 py-8">
+            <h1 className="text-3xl font-bold mb-6">{typedTeam.FullName}</h1>
+
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle>Team Information</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  <div>
+                    <span className="text-sm text-gray-600">Nickname:</span>
+                    <span className="ml-2 font-medium">{typedTeam.Nickname || 'N/A'}</span>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">City:</span>
+                    <span className="ml-2 font-medium">{typedTeam.City}</span>
+                  </div>
+                  <div>
+                    <span className="text-sm text-gray-600">Country:</span>
+                    <span className="ml-2 font-medium">{typedTeam.Country}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Current Roster</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                {typedRoster.length === 0 ? (
+                  <p className="text-sm text-gray-500">No roster data available</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Player</TableHead>
+                        <TableHead>Position</TableHead>
+                        <TableHead className="text-right">GP</TableHead>
+                        <TableHead className="text-right">Goals</TableHead>
+                        <TableHead className="text-right">Snitches</TableHead>
+                        <TableHead className="text-right">Saves</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {typedRoster.map((player, index) => (
+                        <TableRow key={`${player.PlayerName}-${index}`}>
+                          <TableCell className="font-medium">{player.PlayerName}</TableCell>
+                          <TableCell>{player.Position}</TableCell>
+                          <TableCell className="text-right">{player.TotalGames}</TableCell>
+                          <TableCell className="text-right">{player.TotalGoals || '-'}</TableCell>
+                          <TableCell className="text-right">{player.TotalSnitches || '-'}</TableCell>
+                          <TableCell className="text-right">{player.TotalSaves || '-'}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        );
+      }
+  data: '{{ module.data }}'
+  __UIBAKERY__RESPONSIVE__SHOW__CONDITION__CODE__:
+    - xl
+    - xs
+actions: {}
+slots:
+  - id: moduleContainerSlot
+    name: content
+    children: []
